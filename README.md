@@ -15,10 +15,10 @@ Ce projet fournit **deux implémentations** :
 
 ---
 
-# 📁 Structure du projet
+## 📁 Structure du projet
 
 ```
-/webhook-bot/
+/telegram-webhook-notifier/
 │
 ├── bot.py      # Version Python + Flask
 ├── bot.js      # Version Node.js + Express
@@ -28,9 +28,17 @@ Ce projet fournit **deux implémentations** :
 
 ---
 
-# 🧩 1. Prérequis
+## 🚀 1. Installation
 
-## 🔐 Variables d’environnement (obligatoires)
+Clone le dossier :
+
+```bash
+git clone https://github.com/ClientXCMS/telegram-webhook-notifier.git
+cd telegram-webhook-notifier
+cp .env.example .env
+```
+
+### 🔐 Variables d’environnement
 
 À définir dans un `.env` :
 
@@ -41,14 +49,14 @@ HOST=0.0.0.0
 PORT=8001
 ```
 
-## 🐍 Pour la version Python
+#### 🐍 Pour la version Python
 
 ```
 python3.x
 pip install flask requests python-dotenv
 ```
 
-## 🟨 Pour la version Node.js
+#### 🟨 Pour la version Node.js
 
 ```
 node >= 18
@@ -57,33 +65,23 @@ npm install express axios dotenv
 
 ---
 
-# 🚀 2. Installation
 
-Clone le dossier :
 
-```bash
-git clone https://github.com/ClientXCMS/telegram-webhook-notifier.git
-cd telegram-webhook-notifier
-cp .env.example .env
-```
+## 🧪 2. Lancement local
 
----
-
-# 🧪 3. Lancement local
-
-## Python
+### Python
 
 ```bash
 python3 bot.py
 ```
 
-## Node.js
+### Node.js
 
 ```bash
 node bot.js
 ```
 
-Ton bot écoute maintenant sur :
+Le bot écoute maintenant sur :
 
 ```
 http://localhost:8001/webhook
@@ -91,9 +89,9 @@ http://localhost:8001/webhook
 
 ---
 
-# ⚙️ 4. Démarrage via Pterodactyl (recommandé)
+## ⚙️ 3. Démarrage via Pterodactyl (recommandé)
 
-## 4.1 Créer un nouveau serveur
+### 3.1 Créer un nouveau serveur
 
 Dans Pterodactyl :
 
@@ -101,7 +99,7 @@ Dans Pterodactyl :
 ➡ Sélectionner un **egg Python 3** *ou* **egg Node.js**
 ➡ Définir ton port : **8001**
 
-## 4.2 Déposer les fichiers
+### 3.2 Déposer les fichiers
 
 Dans le gestionnaire de fichiers :
 
@@ -111,7 +109,7 @@ Dans le gestionnaire de fichiers :
 * `requirements.txt` (Python)
 * `package.json` + `package-lock.json` (Node)
 
-## 4.3 Démarrage Python
+### 3.3 Démarrage Python
 
 Dans "Startup Command" :
 
@@ -119,7 +117,7 @@ Dans "Startup Command" :
 python3 bot.py
 ```
 
-## 4.4 Démarrage Node.js
+### 3.4 Démarrage Node.js
 
 ```
 node bot.js
@@ -129,9 +127,9 @@ Le webhook reste en ligne tant que le serveur tourne.
 
 ---
 
-# 🔥 5. Démarrage via systemd (Linux)
+## 4. Démarrage via systemd (Linux)
 
-## Python
+### Python
 
 Créer `/etc/systemd/system/webhook-python.service` :
 
@@ -160,7 +158,7 @@ systemctl enable --now webhook-python
 
 ---
 
-## Node.js
+### Node.js
 
 `/etc/systemd/system/webhook-node.service` :
 
@@ -189,7 +187,7 @@ systemctl enable --now webhook-node
 
 ---
 
-# 🔗 6. Configuration côté CLIENTXCMS
+## 🔗 5. Configuration côté CLIENTXCMS
 
 L’URL à mettre dans CLIENTXCMS est :
 
@@ -201,45 +199,4 @@ Ou :
 
 ```
 http://IP:8001/webhook
-```
-
-## 🟦 Helpdesk
-
-📍 Chemin :
-[https://docs.clientxcms.com/settings/helpdesk/helpdesk-settings](https://docs.clientxcms.com/settings/helpdesk/helpdesk-settings)
-
-Dans **Paramètres Helpdesk → Webhook** :
-➡ Activer
-➡ Coller l'URL `/webhook`
-
-Événements reçus :
-
-* helpdesk_create
-* helpdesk_closed
-* helpdesk_answered_staff
-* helpdesk_answered_customer
-
----
-
-## 🟧 Renouvellement / Upgrade services
-
-📍 Chemin :
-[https://docs.clientxcms.com/settings/provisioning/services#webhook-au-renouvellement](https://docs.clientxcms.com/settings/provisioning/services#webhook-au-renouvellement)
-
-Événements reçus :
-
-* service_renewed
-* service_upgraded
-
----
-
-## 🟦 Webhook de paiement (Checkout Completed)
-
-📍 Chemin :
-[https://docs.clientxcms.com/settings/billing/#webhook-de-paiement](https://docs.clientxcms.com/settings/billing/#webhook-de-paiement)
-
-Événement reçu :
-
-* checkout_completed
-
----
+``
